@@ -1,0 +1,202 @@
+# TUI Configuration with CSS Grid-like layout
+
+# Global commands available from any window
+globalCommands:
+  - key: "r"
+    label: "Refresh All"
+    description: "Refresh all windows"
+    action: "refreshAll"
+  - key: "c"
+    label: "Clear"
+    description: "Clear current window"
+    action: "clear"
+  - key: "?"
+    label: "Help"
+    description: "Show command palette"
+    action: "showPalette"
+
+# Layout using CSS Grid template syntax
+layout:
+  # Grid template areas - visual representation of layout
+  template: |
+    vite pail
+    stripe horizon
+  
+  # Define row heights (supports px, %, fr units)
+  rows: ["50%", "50%"]
+  
+  # Define column widths
+  columns: ["50%", "50%"]
+  
+  # Gap between grid cells
+  gap: 0
+
+# Window/Widget definitions
+windows:
+  - name: vite
+    area: vite
+    type: terminal
+    command: node
+    args: ["scripts/vite-sim.js"]
+    scrollable: true
+    autoScroll: true
+    border:
+      type: line
+      label: " Vite Dev Server "
+    commands:
+      - key: "b"
+        label: "Build"
+        description: "Run build process"
+        command: node
+        args: ["-e", "console.log('Building project...'); setTimeout(() => console.log('Compiling...'), 1000); setTimeout(() => console.log('Build complete!'), 2000)"]
+      - key: "r"
+        label: "Restart"
+        description: "Restart dev server"
+        action: "restartProcess"
+      - key: "k"
+        label: "Kill"
+        description: "Kill process"
+        action: "killProcess"
+    
+  - name: pail
+    area: pail
+    type: terminal
+    command: node
+    args: ["scripts/logs-sim.js"]
+    scrollable: true
+    autoScroll: true
+    border:
+      type: line
+      label: " Logs "
+    commands:
+      - key: "c"
+        label: "Clear"
+        description: "Clear log output"
+        action: "clear"
+      - key: "r"
+        label: "Refresh"
+        description: "Restart tail"
+        action: "restartProcess"
+    
+  - name: stripe
+    area: stripe
+    type: terminal
+    command: node
+    args: ["scripts/files-sim.js"]
+    scrollable: true
+    border:
+      type: line
+      label: " Files "
+    commands:
+      - key: "r"
+        label: "Refresh"
+        description: "Refresh file list"
+        command: node
+        args: ["-e", "console.log('Refreshing files...\\n- file1.txt\\n- file2.js\\n- file3.yaml\\n- newfile.md')"]
+      - key: "h"
+        label: "Hidden"
+        description: "Toggle hidden files"
+        command: node
+        args: ["-e", "console.log('Showing hidden files:\\n.gitignore\\n.env\\nfile1.txt\\nfile2.js')"]
+      - key: "s"
+        label: "Size"
+        description: "Sort by size"
+        command: node
+        args: ["-e", "console.log('Files sorted by size:\\nfile3.yaml (1.2KB)\\nfile2.js (856B)\\nfile1.txt (234B)')"]
+    
+  - name: horizon
+    area: horizon
+    type: terminal
+    command: node
+    args: ["scripts/stats-sim.js"]
+    scrollable: true
+    autoScroll: true
+    border:
+      type: line
+      label: " Status "
+    commands:
+      - key: "t"
+        label: "Test"
+        description: "Run tests"
+        command: node
+        args: ["-e", "console.log('Running tests...\\n✓ Test 1 passed\\n✓ Test 2 passed\\n✓ Test 3 passed\\n\\nAll tests passed!')"]
+      - key: "k"
+        label: "Kill"
+        description: "Kill current process"
+        action: "killProcess"
+      - key: "r"
+        label: "Restart"
+        description: "Restart process"
+        action: "restartProcess"
+
+# Theme configuration - Synthwave color scheme
+theme:
+  # Border colors
+  borders:
+    focused: "#ff0080"       # Hot magenta for focused
+    unfocused: "#666677"     # Purple-gray for unfocused
+    
+  # Window backgrounds
+  backgrounds:
+    default: "#0a0a0f"       # Deep dark background
+    focused: "#1a1a2e"       # Slightly lighter for focused
+    
+  # Text colors
+  text:
+    default: "#ffffff"       # White default text
+    dim: "#999aaa"          # Dimmed text
+    highlight: "#00ffff"     # Bright cyan for highlights
+    error: "#ff4455"        # Hot pink-red for errors
+    success: "#00ff88"      # Bright green for success
+    warning: "#ff77bb"      # Pink for warnings
+    info: "#4499ff"         # Blue for info
+    
+  # Command palette theme
+  palette:
+    background: "#1a1a2e"    # Dark purple background
+    border: "#ff0080"        # Magenta border
+    text: "#ffffff"          # White text
+    selected: "#00ffff"      # Cyan for selected
+    match: "#ff77bb"         # Pink for matches
+    
+  # Scrollbar
+  scrollbar:
+    track: "#666677"         # Purple-gray track
+    thumb: "#ff77bb"         # Pink thumb
+    thumbActive: "#00ffff"   # Cyan when active
+
+# Keybindings
+keybindings:
+  # Navigation
+  nextWindow: ["tab"]
+  prevWindow: ["shift+tab"]
+  
+  # Scrolling
+  scrollUp: ["up", "k"]
+  scrollDown: ["down", "j"]
+  scrollPageUp: ["pageup", "ctrl+b"]
+  scrollPageDown: ["pagedown", "ctrl+f"]
+  scrollTop: ["home", "g g"]
+  scrollBottom: ["end", "G"]
+  
+  # Command palette
+  showPalette: ["shift+?", "ctrl+p"]
+  
+  # Application
+  quit: ["ctrl+q"]
+  
+# Command palette configuration
+commandPalette:
+  # Fuzzy search settings
+  fuzzySearch: true
+  caseSensitive: false
+  
+  # Display settings
+  maxHeight: 20
+  width: 60
+  
+  # Show these fields for each command
+  showFields:
+    - key
+    - label
+    - description

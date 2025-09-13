@@ -1,0 +1,13 @@
+# Add a footer with help text
+# This can be added to the windows section of your config
+
+  - name: footer
+    area: footer  # You'll need to add a footer area to your grid layout
+    type: static
+    content: "[Tab] Switch | [Ctrl+C] Stop Process | [r] Restart | [Shift+?] Commands | [Ctrl+Q] Quit"
+    scrollable: false
+    border:
+      type: line
+    style:
+      fg: "#ff77bb"
+      align: center

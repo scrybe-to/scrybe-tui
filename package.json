@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "neo-blessed": "^0.2.0"
+  }
+}
