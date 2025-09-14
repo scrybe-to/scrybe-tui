@@ -4,20 +4,56 @@ const path = require('path');
 const fs = require('fs');
 const Application = require('./lib/Application');
 
+function printHelp() {
+  console.log('Usage: tui2 [options] [config.yaml]');
+  console.log('');
+  console.log('Options:');
+  console.log('  -c, --config <path>   Path to config.yaml');
+  console.log('  -h, --help            Show help');
+  console.log('  -v, --version         Show version');
+  console.log('');
+  console.log('Examples:');
+  console.log('  tui2');
+  console.log('  tui2 -c ./config.yaml');
+  console.log('  tui2 ./other.yaml');
+  console.log('');
+  console.log('A configurable TUI builder with CSS Grid-like layouts');
+}
+
 // Parse command line arguments
 const args = process.argv.slice(2);
-let configPath = path.join(__dirname, 'config.yaml');
+// Default to config in the current working directory
+let configPath = path.join(process.cwd(), 'config.yaml');
 
-// Check for custom config path
-if (args.length > 0) {
-  if (args[0] === '--help' || args[0] === '-h') {
-    console.log('Usage: node index.js [config.yaml]');
-    console.log('       node index.js --help');
-    console.log('\nA configurable TUI builder with CSS Grid-like layouts');
+for (let i = 0; i < args.length; i++) {
+  const arg = args[i];
+  if (arg === '--help' || arg === '-h') {
+    printHelp();
     process.exit(0);
   }
-  
-  configPath = path.resolve(args[0]);
+  if (arg === '--version' || arg === '-v') {
+    try {
+      const pkg = require('./package.json');
+      console.log(pkg.version || '0.0.0');
+    } catch (e) {
+      console.log('0.0.0');
+    }
+    process.exit(0);
+  }
+  if (arg === '--config' || arg === '-c') {
+    const next = args[i + 1];
+    if (!next) {
+      console.error('Error: --config requires a path argument');
+      process.exit(1);
+    }
+    configPath = path.resolve(next);
+    i++;
+    continue;
+  }
+  // Positional config path
+  if (!arg.startsWith('-')) {
+    configPath = path.resolve(arg);
+  }
 }
 
 // Verify config file exists

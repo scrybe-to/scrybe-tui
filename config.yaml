@@ -2,7 +2,7 @@
 
 # Global commands available from any window
 globalCommands:
-  - key: "r"
+  - key: "R"
     label: "Refresh All"
     description: "Refresh all windows"
     action: "refreshAll"
@@ -21,9 +21,10 @@ layout:
   template: |
     vite pail
     stripe horizon
+    hosts hosts
   
   # Define row heights (supports px, %, fr units)
-  rows: ["50%", "50%"]
+  rows: ["40%", "40%", "20%"]
   
   # Define column widths
   columns: ["50%", "50%"]
@@ -62,6 +63,7 @@ windows:
     area: pail
     type: terminal
     command: node
+    padding: 1
     args: ["scripts/logs-sim.js"]
     scrollable: true
     autoScroll: true
@@ -104,30 +106,55 @@ windows:
         command: node
         args: ["-e", "console.log('Files sorted by size:\\nfile3.yaml (1.2KB)\\nfile2.js (856B)\\nfile1.txt (234B)')"]
     
-  - name: horizon
-    area: horizon
-    type: terminal
-    command: node
-    args: ["scripts/stats-sim.js"]
-    scrollable: true
-    autoScroll: true
+  - name: hosts
+    area: hosts
+    type: urllist
+    padding: 0
     border:
       type: line
-      label: " Status "
-    commands:
-      - key: "t"
-        label: "Test"
-        description: "Run tests"
-        command: node
-        args: ["-e", "console.log('Running tests...\\n✓ Test 1 passed\\n✓ Test 2 passed\\n✓ Test 3 passed\\n\\nAll tests passed!')"]
-      - key: "k"
-        label: "Kill"
-        description: "Kill current process"
-        action: "killProcess"
-      - key: "r"
-        label: "Restart"
-        description: "Restart process"
-        action: "restartProcess"
+      label: " Docker URLs "
+    autoColumns: true
+    minColumnWidth: 28
+    labelPosition: top
+    # Default colors (can be hex, named, or semantic per ThemeManager)
+    urlColor: info
+    items:
+      - name: Traefik
+        url: http://traefik.scrybe.test
+        color: magenta
+      - name: App
+        url: http://scrybe.test
+        color: success
+      - name: Partners
+        url: http://partners.scrybe.test
+        color: success
+      - name: Admin
+        url: http://admin.scrybe.test
+        color: success
+      - name: API
+        url: http://api.scrybe.test
+        color: success
+      - name: MinIO
+        url: http://minio.scrybe.test
+        color: cyan
+      - name: CDN
+        url: http://cdn.scrybe.test
+        color: cyan
+      - name: Mailpit
+        url: http://mail.scrybe.test
+        color: warning
+      - name: Adminer
+        url: http://db.scrybe.test
+        color: info
+      - name: Redis
+        url: http://redis.scrybe.test
+        color: info
+      - name: Vite
+        url: http://localhost:5173
+        color: dim
+      - name: Soketi
+        url: ws://localhost:6001
+        color: dim
 
 # Theme configuration - Synthwave color scheme
 theme:
@@ -180,7 +207,7 @@ keybindings:
   scrollBottom: ["end", "G"]
   
   # Command palette
-  showPalette: ["shift+?", "ctrl+p"]
+  showPalette: ["?", "ctrl+p"]
   
   # Application
   quit: ["ctrl+q"]
